@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["MWEG5ZR2PX.com.helioshred.flipp4th"],
+        "components": [
+          { "/": "/flipp4th/terms*", "exclude": true },
+          { "/": "/flipp4th/privacy*", "exclude": true },
+          { "/": "/flipp4th/support*", "exclude": true },
+          { "/": "/flipp4th/game/*", "exclude": true },
+          { "/": "/flipp4th/daily/*", "exclude": true },
+          { "/": "/flipp4th" },
+          { "/": "/flipp4th/*" }
+        ],
+        "appID": "MWEG5ZR2PX.com.helioshred.flipp4th",
+        "paths": ["NOT /flipp4th/terms*", "NOT /flipp4th/privacy*", "NOT /flipp4th/support*", "NOT /flipp4th/game/*", "NOT /flipp4th/daily/*", "/flipp4th", "/flipp4th/*"]
+      }
+    ]
+  }
+}

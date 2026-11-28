@@ -1,0 +1,5 @@
+include:
+  # App Links / Universal Links files for FlipP4TH (Jekyll skips dot folders by default)
+  - .well-known
+  # Imported by flipp4th/game/cocos-js/cc.js (Jekyll skips files starting with "_" by default)
+  - _virtual_cc-nHUHHUah.js

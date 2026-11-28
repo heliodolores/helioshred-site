@@ -2,7 +2,7 @@ Luckiest Guy font
 Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved.
 Available under the Apache 2.0 licence.
 
-Used in the Cool Dive game and on the cooldive.app website
+Used in the Oh Crap! Run! game and on its website, helioshred.com/ohcrap
 (where it is served by Google Fonts: https://fonts.google.com/specimen/Luckiest+Guy).
 
 The full text of the license follows.

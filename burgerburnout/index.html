@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger Burnout · Don't Get Fired!</title>
+  <meta name="description" content="Tickets pile up, patties sizzle and the reviews are watching. Grill, flip and stack burgers to order before you get fired. Coming soon to iPhone.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://helioshred.com/burgerburnout/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Burger Burnout · Don't Get Fired!">
+  <meta property="og:description" content="Grill, flip and stack burgers to order before the reviews get you fired. Coming soon to iPhone!">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://helioshred.com/burgerburnout/">
+  <meta property="og:image" content="https://helioshred.com/burgerburnout/img/icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0d2624;
+      --bg-tile: #17403c;
+      --ink: #14100c;
+      --flame: #ff6b1f;
+      --flame-light: #ffa53a;
+      --mustard: #ffc93c;
+      --cherry: #e0363a;
+      --cherry-deep: #b8242a;
+      --cream: #fff6e6;
+      --cream-muted: #cfe3de;
+      --paper: #fff8ea;
+      --paper-ink: #3b2a1e;
+      --paper-muted: #7a6352;
+      --stripe-a: #e0363a;
+      --stripe-b: #fff6e6;
+      --shadow-comic: 0 7px 0 var(--ink), 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(700px 420px at 50% 10%, rgba(255, 107, 31, 0.22), transparent 70%),
+        linear-gradient(180deg, transparent 0%, var(--bg-dark) 92%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.22) 2px, transparent 2px),
+        linear-gradient(rgba(0, 0, 0, 0.22) 2px, transparent 2px),
+        linear-gradient(var(--bg-tile), var(--bg-tile));
+      background-size: auto, auto, 58px 58px, 58px 58px, auto;
+      color: var(--cream);
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--mustard);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    /* Diner awning stripe, like the counter on the app icon */
+    .awning {
+      width: 100%;
+      height: 16px;
+      background: repeating-linear-gradient(90deg, var(--stripe-a) 0 32px, var(--stripe-b) 32px 64px);
+      border-bottom: 3px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TOP BAR NAVIGATION
+       ========================================================================== */
+    .topbar {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 8px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cream);
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 246, 230, 0.08);
+      border: 1px solid rgba(255, 246, 230, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .back-btn:hover {
+      color: var(--mustard);
+      border-color: var(--mustard);
+      transform: translateX(-3px);
+    }
+
+    .nav-shortcuts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-shortcut {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--cream-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav-shortcut:hover {
+      color: var(--mustard);
+      background: rgba(255, 246, 230, 0.08);
+    }
+
+    main {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       HERO
+       ========================================================================== */
+    .hero-stage {
+      width: 100%;
+      max-width: 840px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 20px 56px;
+    }
+
+    .icon-halo {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .icon-halo::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 165, 58, 0.55) 0%, rgba(255, 107, 31, 0.25) 50%, transparent 75%);
+      filter: blur(26px);
+      pointer-events: none;
+      animation: flicker 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes flicker {
+      0% { transform: scale(0.94); opacity: 0.75; }
+      100% { transform: scale(1.14); opacity: 1; }
+    }
+
+    img.icon {
+      position: relative;
+      z-index: 2;
+      width: 156px;
+      height: 156px;
+      border-radius: 36px;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-comic);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    img.icon:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 201, 60, 0.12);
+      border: 1px solid rgba(255, 201, 60, 0.4);
+      color: var(--mustard);
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--flame);
+      box-shadow: 0 0 8px var(--flame);
+    }
+
+    h1.game-title {
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      font-weight: 400;
+      font-size: clamp(54px, 12vw, 92px);
+      line-height: 0.98;
+      color: var(--cream);
+      text-shadow: 0 4px 0 var(--ink), 0 8px 0 var(--ink), 0 14px 28px rgba(0, 0, 0, 0.55);
+      margin-top: 14px;
+      letter-spacing: 0.01em;
+    }
+    h1.game-title .hot {
+      display: inline-block;
+      color: var(--flame);
+      background: linear-gradient(180deg, var(--mustard) 0%, var(--flame-light) 40%, var(--flame) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 var(--ink)) drop-shadow(0 4px 0 var(--ink));
+      text-shadow: none;
+    }
+
+    .tagline {
+      font-size: clamp(19px, 3.4vw, 24px);
+      font-weight: 900;
+      margin-top: 18px;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .story-desc {
+      font-size: clamp(15.5px, 2vw, 17.5px);
+      font-weight: 600;
+      line-height: 1.55;
+      max-width: 50ch;
+      color: var(--cream-muted);
+      margin: 12px auto 0;
+      text-wrap: pretty;
+    }
+
+    .cta-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .soon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+      background: linear-gradient(135deg, var(--cherry) 0%, var(--cherry-deep) 100%);
+      box-shadow: 0 7px 0 var(--ink), 0 16px 32px rgba(224, 54, 58, 0.35);
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      font-size: 23px;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 0 var(--ink);
+      cursor: default;
+    }
+
+    .platform-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px 7px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 246, 230, 0.16);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--cream);
+    }
+    .platform-row svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      margin-top: -2px;
+    }
+    .platform-row .sep {
+      color: var(--mustard);
+    }
+
+    /* ==========================================================================
+       FEATURES (ORDER TICKETS)
+       ========================================================================== */
+    .features-section,
+    .controls-section {
+      width: 100%;
+      max-width: 940px;
+      padding: 0 20px 56px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mustard);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      font-weight: 400;
+      font-size: clamp(30px, 4.6vw, 42px);
+      color: var(--cream);
+      text-shadow: 0 3px 0 var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Each feature is a guest-check ticket pinned to the wall */
+    .ticket {
+      position: relative;
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 6px 6px 14px 14px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 16px 30px rgba(0, 0, 0, 0.3);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ticket:nth-child(3n+1) { --tilt: -0.8deg; }
+    .ticket:nth-child(3n+2) { --tilt: 0.6deg; }
+    .ticket:nth-child(3n) { --tilt: -0.4deg; }
+    .ticket:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+    .ticket::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      border-radius: 6px 6px 0 0;
+      background: repeating-linear-gradient(90deg, var(--stripe-a) 0 14px, var(--stripe-b) 14px 28px);
+      border-bottom: 2px dashed rgba(59, 42, 30, 0.25);
+    }
+    .ticket-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .ticket-emoji {
+      font-size: 28px;
+      line-height: 1;
+    }
+    .ticket-name {
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      font-weight: 400;
+      font-size: 21px;
+      line-height: 1.15;
+      color: var(--cherry-deep);
+      letter-spacing: 0.01em;
+    }
+    .ticket-desc {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--paper-muted);
+      text-wrap: pretty;
+    }
+
+    /* ==========================================================================
+       HOW TO PLAY
+       ========================================================================== */
+    .controls-box {
+      background: rgba(10, 24, 22, 0.86);
+      border: 2px solid rgba(255, 201, 60, 0.25);
+      border-radius: 28px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+      list-style: none;
+    }
+    .step {
+      background: rgba(255, 246, 230, 0.05);
+      border: 1px solid rgba(255, 246, 230, 0.1);
+      border-radius: 18px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--flame);
+      border: 2px solid var(--ink);
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      font-size: 18px;
+      color: #ffffff;
+      text-shadow: 0 1px 0 var(--ink);
+    }
+    .step-icon {
+      font-size: 30px;
+      line-height: 1;
+      margin-top: 4px;
+    }
+    .step-label {
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      font-size: 20px;
+      color: var(--mustard);
+    }
+    .step-desc {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cream-muted);
+      line-height: 1.4;
+    }
+    .controls-foot {
+      margin-top: 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--cream-muted);
+    }
+    .controls-foot strong {
+      color: var(--cream);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      width: 100%;
+      border-top: 3px solid var(--ink);
+      background: rgba(8, 18, 17, 0.96);
+      padding: 32px 20px 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--cream-muted);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--mustard);
+    }
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .studio-badge {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    .studio-badge a {
+      color: var(--cream);
+      font-weight: 900;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 201, 60, 0.5);
+      text-underline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .icon-halo::before { animation: none; }
+      .ticket, .ticket:hover { transform: none; }
+    }
+
+    @media (max-width: 820px) {
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 14px 16px 6px;
+      }
+      .nav-shortcut.optional {
+        display: none;
+      }
+      .hero-stage {
+        padding: 18px 16px 44px;
+      }
+      img.icon {
+        width: 128px;
+        height: 128px;
+        border-radius: 30px;
+      }
+      .features-section,
+      .controls-section {
+        padding: 0 16px 44px;
+      }
+      .features-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+      .controls-box {
+        padding: 26px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="awning" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="back-btn" href="/">&larr; HelioShred Games</a>
+    <nav class="nav-shortcuts">
+      <a class="nav-shortcut optional" href="#features">Features</a>
+      <a class="nav-shortcut optional" href="#how-to-play">How to Play</a>
+      <a class="nav-shortcut" href="support">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-stage">
+      <div class="icon-halo">
+        <img class="icon" src="img/icon.png" alt="Burger Burnout icon" width="156" height="156">
+      </div>
+
+      <div class="hero-badge">
+        <span class="dot"></span> Kitchen Rush
+      </div>
+
+      <h1 class="game-title">
+        Burger<br>
+        <span class="hot">Burnout</span>
+      </h1>
+
+      <p class="tagline">Tickets pile up. Patties sizzle. Don&rsquo;t get fired!</p>
+
+      <p class="story-desc">
+        Your first shift at the diner and the orders won&rsquo;t stop. Grill, flip and stack every burger exactly as the ticket says, before the customers walk out and the reviews get you fired.
+      </p>
+
+      <div class="cta-container">
+        <div class="soon-btn">🍔 Coming Soon!</div>
+        <div class="platform-row">
+          <svg viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.58-7.7-11.64-13.98-5.77-8.8-10.45-19.14-14.04-30.99-3.59-11.85-5.39-23.07-5.39-33.66 0-14.16 3.69-26.04 11.08-35.63 7.39-9.59 16.59-14.47 27.6-14.64 5.22 0 11.08 1.41 17.58 4.24 6.5 2.82 10.51 4.29 12.02 4.41 1.74-.24 6.02-1.8 12.86-4.69 6.84-2.88 12.74-4.22 17.7-4.02 13.25.64 23.63 5.48 31.14 14.52-11.3 6.84-16.85 16.29-16.63 28.35.22 9.55 3.86 17.65 10.92 24.3 7.07 6.66 15.42 10.51 25.07 11.55-2.07 6.3-4.57 12.87-7.51 19.71zm-32.9-106.84c-.22 2.61-1.08 5.43-2.58 8.47-1.5 3.04-3.59 5.86-6.27 8.46-3.04 2.82-6.3 5.09-9.78 6.81-3.48 1.73-6.9 2.76-10.27 3.09-.43-2.61.16-5.43 1.79-8.47 1.63-3.04 3.79-5.83 6.48-8.36 2.93-2.83 6.27-5.14 10.01-6.93 3.74-1.78 7.3-2.81 10.62-3.07z"/></svg>
+          iPhone only <span class="sep">&middot;</span> Free to play
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section">
+      <div class="section-heading">
+        <p class="section-kicker">Order up!</p>
+        <h2 class="section-title">What&rsquo;s on the Menu?</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="ticket">
+          <div class="ticket-head">
+            <span class="ticket-emoji">🍔</span>
+            <h3 class="ticket-name">Stack to Order</h3>
+          </div>
+          <p class="ticket-desc">Patties, cheese, lettuce, tomato, onion, pickles: build every burger layer by layer, exactly like the ticket.</p>
+        </article>
+
+        <article class="ticket">
+          <div class="ticket-head">
+            <span class="ticket-emoji">⭐</span>
+            <h3 class="ticket-name">Five Stars to Keep</h3>
+          </div>
+          <p class="ticket-desc">Slow orders and burnt patties cost stars. Lose all five and you&rsquo;re fired. Fast, perfect burgers win them back.</p>
+        </article>
+
+        <article class="ticket">
+          <div class="ticket-head">
+            <span class="ticket-emoji">🧐</span>
+            <h3 class="ticket-name">Picky Regulars</h3>
+          </div>
+          <p class="ticket-desc">Timmy wants no green stuff, Chad wants PROTEIN, Vegan Vince has questions, and the Critic is taking notes.</p>
+        </article>
+
+        <article class="ticket">
+          <div class="ticket-head">
+            <span class="ticket-emoji">🔥</span>
+            <h3 class="ticket-name">Lunch Rushes</h3>
+          </div>
+          <p class="ticket-desc">Every so often the tickets flood in. Keep your cool, keep the grill full, and rush orders pay extra.</p>
+        </article>
+
+        <article class="ticket">
+          <div class="ticket-head">
+            <span class="ticket-emoji">🚚</span>
+            <h3 class="ticket-name">New Kitchens</h3>
+          </div>
+          <p class="ticket-desc">Flip burgers in a food truck, a zero-gravity space grill, a deep-sea diner, a dino cave and more.</p>
+        </article>
+
+        <article class="ticket">
+          <div class="ticket-head">
+            <span class="ticket-emoji">🏆</span>
+            <h3 class="ticket-name">Trophies &amp; Specials</h3>
+          </div>
+          <p class="ticket-desc">Earn restaurant stars and achievements, finish three new specials every day, and climb the Game Center leaderboards.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-to-play" class="controls-section">
+      <div class="controls-box">
+        <p class="section-kicker">Quick Guide</p>
+        <h2 class="section-title">How to Play</h2>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <span class="step-icon">🥩</span>
+            <span class="step-label">Grill</span>
+            <p class="step-desc">Tap PATTIES to start one sizzling. Tap to flip it, then tap again to stack it.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <span class="step-icon">🥬</span>
+            <span class="step-label">Build</span>
+            <p class="step-desc">Tap the toppings the ticket asks for, in any order you like.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <span class="step-icon">🛎️</span>
+            <span class="step-label">Serve</span>
+            <p class="step-desc">Tap the TOP BUN to close it up and send it out. Next!</p>
+          </li>
+        </ol>
+
+        <p class="controls-foot">Want it calm? <strong>Practice</strong> has no timers and nothing burns.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="support">Support &amp; FAQ</a> &middot;
+      <a href="privacy">Privacy Policy</a> &middot;
+      <a href="terms">Terms of Use</a> &middot;
+      <a href="support#credits">Credits</a>
+    </div>
+    <div class="studio-badge">
+      A <a href="/">HelioShred Games</a> title &middot; &copy; 2026 All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

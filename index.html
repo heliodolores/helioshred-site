@@ -143,7 +143,8 @@
       justify-content: space-between;
       gap: 18px;
       min-height: 68px;
-      padding: 8px 0;
+      padding-top: 8px;
+      padding-bottom: 8px;
     }
 
     .brand {
@@ -204,7 +205,8 @@
        HERO SECTION (COMPACT & PUNCHY)
        ========================================================================== */
     .hero {
-      padding: 34px 0 24px;
+      padding-top: 34px;
+      padding-bottom: 24px;
       text-align: center;
       position: relative;
     }
@@ -264,21 +266,93 @@
        GAMES SHOWCASE SECTION
        ========================================================================== */
     .games-section {
-      padding: 16px 0 64px;
+      padding-top: 16px;
+      padding-bottom: 64px;
+    }
+
+    /* Games carousel: one row that scrolls sideways and loops */
+    .games-carousel {
+      position: relative;
     }
 
     .games-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 26px;
+      --gap: 26px;
+      --per-view: 3;
+      display: flex;
+      gap: var(--gap);
       align-items: stretch;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      /* Room for the hover lift and shadows, which the scroller would clip */
+      padding: 14px 6px 40px;
+      margin: -14px -6px -40px;
+      scroll-padding: 0 6px;
+    }
+    .games-grid::-webkit-scrollbar {
+      display: none;
     }
     .games-grid > .game-card {
-      grid-column: span 2;
+      flex: 0 0 calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+      scroll-snap-align: start;
     }
-    /* A last row of two cards sits centred instead of hugging the left */
-    .games-grid > .game-card:nth-child(3n+1):nth-last-child(2) {
-      grid-column: 2 / span 2;
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      width: 48px;
+      height: 48px;
+      margin-top: -24px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--cream-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.15s ease;
+    }
+    .carousel-btn:hover {
+      color: var(--brand-orange);
+      transform: scale(1.08);
+      box-shadow: var(--shadow-hover);
+    }
+    .carousel-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .carousel-prev { left: -22px; }
+    .carousel-next { right: -22px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 26px;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border-radius: 999px;
+      border: 0;
+      background: var(--line);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .carousel-dot[aria-current="true"] {
+      width: 26px;
+      background: var(--brand-orange);
     }
 
     /* Individual Game Card */
@@ -563,7 +637,8 @@
        STUDIO PHILOSOPHY SECTION (COMPACT)
        ========================================================================== */
     .philosophy-section {
-      padding: 44px 0 54px;
+      padding-top: 44px;
+      padding-bottom: 54px;
       border-top: 1px solid var(--line);
     }
 
@@ -637,7 +712,7 @@
        CONTACT & SUPPORT CALLOUT
        ========================================================================== */
     .contact-section {
-      padding: 0 0 64px;
+      padding-bottom: 64px;
     }
 
     .contact-card {
@@ -771,21 +846,8 @@
        ========================================================================== */
     @media (max-width: 1024px) {
       .games-grid {
-        grid-template-columns: 1fr;
-        max-width: 640px;
-        margin: 0 auto;
-      }
-      .games-grid > .game-card,
-      .games-grid > .game-card:nth-child(3n+1):nth-last-child(2) {
-        grid-column: auto;
-      }
-      .game-card {
-        display: grid;
-        grid-template-columns: 220px minmax(0, 1fr);
-      }
-      .card-stage {
-        height: 100%;
-        min-height: 220px;
+        --gap: 20px;
+        --per-view: 2;
       }
       .card-stage-bloom {
         width: 120px;
@@ -822,10 +884,21 @@
         display: none;
       }
       .hero {
-        padding: 24px 0 18px;
+        padding-top: 24px;
+        padding-bottom: 18px;
       }
       .game-card {
         grid-template-columns: 1fr;
+      }
+      .games-grid {
+        --gap: 16px;
+      }
+      /* The next card peeks in, so it's clear the row swipes */
+      .games-grid > .game-card {
+        flex-basis: 86%;
+      }
+      .carousel-btn {
+        display: none;
       }
       .card-stage {
         height: 190px;
@@ -885,7 +958,9 @@
 
     <!-- Games Showcase Section (Placed High Up) -->
     <section id="games" class="wrap games-section">
-      <div class="games-grid">
+      <div class="games-carousel" aria-roledescription="carousel" aria-label="Our games">
+      <button class="carousel-btn carousel-prev" type="button" aria-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="games-grid" id="gamesTrack">
 
         <!-- Game 1: FlipP4TH -->
         <a class="game-card card-flipp4th" href="/flipp4th/">
@@ -913,7 +988,7 @@
             <p class="card-credit">Music made with Suno</p>
             <div class="card-foot">
               <span class="platform-badges">
-                <svg viewBox="0 0 170 170"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.58-7.7-11.64-13.98-5.77-8.8-10.45-19.14-14.04-30.99-3.59-11.85-5.39-23.07-5.39-33.66 0-14.16 3.69-26.04 11.08-35.63 7.39-9.59 16.59-14.47 27.6-14.64 5.22 0 11.08 1.41 17.58 4.24 6.5 2.82 10.51 4.29 12.02 4.41 1.74-.24 6.02-1.8 12.86-4.69 6.84-2.88 12.74-4.22 17.7-4.02 13.25.64 23.63 5.48 31.14 14.52-11.3 6.84-16.85 16.29-16.63 28.35.22 9.55 3.86 17.65 10.92 24.3 7.07 6.66 15.42 10.51 25.07 11.55-2.07 6.3-4.57 12.87-7.51 19.71zm-32.9-106.84c-.22 2.61-1.08 5.43-2.58 8.47-1.5 3.04-3.59 5.86-6.27 8.46-3.04 2.82-6.3 5.09-9.78 6.81-3.48 1.73-6.9 2.76-10.27 3.09-.43-2.61.16-5.43 1.79-8.47 1.63-3.04 3.79-5.83 6.48-8.36 2.93-2.83 6.27-5.14 10.01-6.93 3.74-1.78 7.3-2.81 10.62-3.07z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4123 13.8533 8.125 12 8.125c-1.8534 0-3.5902.2873-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.152.5676l1.9972 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
                 iOS · Android
               </span>
@@ -948,7 +1023,7 @@
             <p class="card-credit">Artwork &copy; Hugo Dolores, all rights reserved &middot; Music made with Suno</p>
             <div class="card-foot">
               <span class="platform-badges">
-                <svg viewBox="0 0 170 170"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.58-7.7-11.64-13.98-5.77-8.8-10.45-19.14-14.04-30.99-3.59-11.85-5.39-23.07-5.39-33.66 0-14.16 3.69-26.04 11.08-35.63 7.39-9.59 16.59-14.47 27.6-14.64 5.22 0 11.08 1.41 17.58 4.24 6.5 2.82 10.51 4.29 12.02 4.41 1.74-.24 6.02-1.8 12.86-4.69 6.84-2.88 12.74-4.22 17.7-4.02 13.25.64 23.63 5.48 31.14 14.52-11.3 6.84-16.85 16.29-16.63 28.35.22 9.55 3.86 17.65 10.92 24.3 7.07 6.66 15.42 10.51 25.07 11.55-2.07 6.3-4.57 12.87-7.51 19.71zm-32.9-106.84c-.22 2.61-1.08 5.43-2.58 8.47-1.5 3.04-3.59 5.86-6.27 8.46-3.04 2.82-6.3 5.09-9.78 6.81-3.48 1.73-6.9 2.76-10.27 3.09-.43-2.61.16-5.43 1.79-8.47 1.63-3.04 3.79-5.83 6.48-8.36 2.93-2.83 6.27-5.14 10.01-6.93 3.74-1.78 7.3-2.81 10.62-3.07z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4123 13.8533 8.125 12 8.125c-1.8534 0-3.5902.2873-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.152.5676l1.9972 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
                 iOS · Android
               </span>
@@ -983,7 +1058,7 @@
             <p class="card-credit">Music and voices made with Suno</p>
             <div class="card-foot">
               <span class="platform-badges">
-                <svg viewBox="0 0 170 170"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.58-7.7-11.64-13.98-5.77-8.8-10.45-19.14-14.04-30.99-3.59-11.85-5.39-23.07-5.39-33.66 0-14.16 3.69-26.04 11.08-35.63 7.39-9.59 16.59-14.47 27.6-14.64 5.22 0 11.08 1.41 17.58 4.24 6.5 2.82 10.51 4.29 12.02 4.41 1.74-.24 6.02-1.8 12.86-4.69 6.84-2.88 12.74-4.22 17.7-4.02 13.25.64 23.63 5.48 31.14 14.52-11.3 6.84-16.85 16.29-16.63 28.35.22 9.55 3.86 17.65 10.92 24.3 7.07 6.66 15.42 10.51 25.07 11.55-2.07 6.3-4.57 12.87-7.51 19.71zm-32.9-106.84c-.22 2.61-1.08 5.43-2.58 8.47-1.5 3.04-3.59 5.86-6.27 8.46-3.04 2.82-6.3 5.09-9.78 6.81-3.48 1.73-6.9 2.76-10.27 3.09-.43-2.61.16-5.43 1.79-8.47 1.63-3.04 3.79-5.83 6.48-8.36 2.93-2.83 6.27-5.14 10.01-6.93 3.74-1.78 7.3-2.81 10.62-3.07z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4123 13.8533 8.125 12 8.125c-1.8534 0-3.5902.2873-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.152.5676l1.9972 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
                 iOS · Android
               </span>
@@ -1017,7 +1092,7 @@
             </div>
             <div class="card-foot">
               <span class="platform-badges">
-                <svg viewBox="0 0 170 170"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.58-7.7-11.64-13.98-5.77-8.8-10.45-19.14-14.04-30.99-3.59-11.85-5.39-23.07-5.39-33.66 0-14.16 3.69-26.04 11.08-35.63 7.39-9.59 16.59-14.47 27.6-14.64 5.22 0 11.08 1.41 17.58 4.24 6.5 2.82 10.51 4.29 12.02 4.41 1.74-.24 6.02-1.8 12.86-4.69 6.84-2.88 12.74-4.22 17.7-4.02 13.25.64 23.63 5.48 31.14 14.52-11.3 6.84-16.85 16.29-16.63 28.35.22 9.55 3.86 17.65 10.92 24.3 7.07 6.66 15.42 10.51 25.07 11.55-2.07 6.3-4.57 12.87-7.51 19.71zm-32.9-106.84c-.22 2.61-1.08 5.43-2.58 8.47-1.5 3.04-3.59 5.86-6.27 8.46-3.04 2.82-6.3 5.09-9.78 6.81-3.48 1.73-6.9 2.76-10.27 3.09-.43-2.61.16-5.43 1.79-8.47 1.63-3.04 3.79-5.83 6.48-8.36 2.93-2.83 6.27-5.14 10.01-6.93 3.74-1.78 7.3-2.81 10.62-3.07z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
                 iOS only
               </span>
               <span class="card-cta-btn">More &rarr;</span>
@@ -1050,7 +1125,7 @@
             </div>
             <div class="card-foot">
               <span class="platform-badges">
-                <svg viewBox="0 0 170 170"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.58-7.7-11.64-13.98-5.77-8.8-10.45-19.14-14.04-30.99-3.59-11.85-5.39-23.07-5.39-33.66 0-14.16 3.69-26.04 11.08-35.63 7.39-9.59 16.59-14.47 27.6-14.64 5.22 0 11.08 1.41 17.58 4.24 6.5 2.82 10.51 4.29 12.02 4.41 1.74-.24 6.02-1.8 12.86-4.69 6.84-2.88 12.74-4.22 17.7-4.02 13.25.64 23.63 5.48 31.14 14.52-11.3 6.84-16.85 16.29-16.63 28.35.22 9.55 3.86 17.65 10.92 24.3 7.07 6.66 15.42 10.51 25.07 11.55-2.07 6.3-4.57 12.87-7.51 19.71zm-32.9-106.84c-.22 2.61-1.08 5.43-2.58 8.47-1.5 3.04-3.59 5.86-6.27 8.46-3.04 2.82-6.3 5.09-9.78 6.81-3.48 1.73-6.9 2.76-10.27 3.09-.43-2.61.16-5.43 1.79-8.47 1.63-3.04 3.79-5.83 6.48-8.36 2.93-2.83 6.27-5.14 10.01-6.93 3.74-1.78 7.3-2.81 10.62-3.07z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
                 iOS only
               </span>
               <span class="card-cta-btn">More &rarr;</span>
@@ -1058,6 +1133,9 @@
           </div>
         </a>
 
+      </div>
+      <button class="carousel-btn carousel-next" type="button" aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="carousel-dots" id="gamesDots"></div>
       </div>
     </section>
 
@@ -1146,6 +1224,85 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    // Games carousel: arrows and dots wrap around, and it advances on its own
+    // until someone touches it (never with reduced motion).
+    (function () {
+      var track = document.getElementById('gamesTrack');
+      var dotsBox = document.getElementById('gamesDots');
+      var root = track.parentElement;
+      var cards = Array.prototype.slice.call(track.children);
+      var stops = [];
+      var timer = null;
+      var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function maxScroll() { return track.scrollWidth - track.clientWidth; }
+      function left(card) { return card.offsetLeft - track.offsetLeft - 6; }
+
+      // One stop per card that can sit at the left edge
+      function buildDots() {
+        var max = maxScroll();
+        stops = [];
+        cards.forEach(function (card) {
+          var x = Math.min(Math.max(left(card), 0), max);
+          if (!stops.length || x - stops[stops.length - 1] > 4) stops.push(x);
+        });
+        dotsBox.innerHTML = '';
+        stops.forEach(function (x, i) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot';
+          dot.setAttribute('aria-label', 'Show game ' + (i + 1));
+          dot.addEventListener('click', function () { stop(); go(i); });
+          dotsBox.appendChild(dot);
+        });
+        dotsBox.hidden = stops.length < 2;
+        mark();
+      }
+
+      function current() {
+        var x = track.scrollLeft, best = 0;
+        stops.forEach(function (s, i) {
+          if (Math.abs(s - x) < Math.abs(stops[best] - x)) best = i;
+        });
+        return best;
+      }
+
+      function mark() {
+        var c = current();
+        Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
+          dot.setAttribute('aria-current', i === c ? 'true' : 'false');
+        });
+      }
+
+      function go(i) {
+        var n = stops.length;
+        track.scrollTo({ left: stops[(i % n + n) % n] });
+      }
+
+      function stop() {
+        stopped = true;
+        clearInterval(timer);
+      }
+
+      root.querySelector('.carousel-prev').addEventListener('click', function () { stop(); go(current() - 1); });
+      root.querySelector('.carousel-next').addEventListener('click', function () { stop(); go(current() + 1); });
+      track.addEventListener('scroll', mark, { passive: true });
+      ['pointerdown', 'wheel', 'focusin', 'keydown'].forEach(function (type) {
+        root.addEventListener(type, stop, { passive: true });
+      });
+      window.addEventListener('resize', buildDots);
+
+      buildDots();
+      if (!stopped) {
+        timer = setInterval(function () {
+          if (document.hidden || root.matches(':hover')) return;
+          go(current() + 1);
+        }, 5000);
+      }
+    })();
+  </script>
 
 </body>
 </html>

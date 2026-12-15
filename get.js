@@ -1,6 +1,6 @@
 // Store links that open the right store on each phone: helioshred.com/<game>/get[?from=instagram]
 // The page sets window.GET = { ios: 'id…', android: 'com.helioshred.…' }; an iPhone/iPad goes to the App Store, an Android phone
-// to Google Play, anything else stays on the page (both store buttons). ?from= names where the link was posted (instagram, tiktok,
+// to Google Play, anything else (a computer) to the game's own page, which has both store buttons. ?from= names where the link was posted (instagram, tiktok,
 // bio, qr…): Google Play shows it as the utm_source in Play Console's acquisition reports, and the App Store as the campaign in
 // App Store Connect's App Analytics (that needs PT, the provider token from App Store Connect's campaign link generator).
 (function () {
@@ -11,5 +11,5 @@
   document.getElementById('ios').href = ios; document.getElementById('android').href = android;
   var ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS reports a Mac
   if (isIOS) location.replace(ios); else if (/Android/.test(ua)) location.replace(android);
-  else document.body.classList.add('desk');
+  else location.replace('../');
 })();

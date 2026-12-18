@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HelioShred Games · Handcrafted Mobile Games</title>
-  <meta name="description" content="HelioShred Games crafts small, vibrant mobile games made for pure play: FlipP4TH (mindful daily puzzle), Cool Dive (frosty penguin slalom), Oh Crap! Run! (chaotic endless runner), and the kitchen rush games Burger Burnout and Pizza Burnout.">
+  <meta name="description" content="HelioShred Games crafts small, vibrant mobile games made for pure play: FlipP4TH (mindful daily puzzle), Cool Dive (frosty penguin slalom), Oh Crap! Run! (chaotic endless runner), the kitchen rush games Burger Burnout and Pizza Burnout, and Star Push (space block puzzle).">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Open Graph -->
   <meta property="og:title" content="HelioShred Games · Handcrafted Mobile Games">
-  <meta property="og:description" content="Small games with big heart. Made for pure play: FlipP4TH, Cool Dive, Oh Crap! Run!, Burger Burnout and Pizza Burnout.">
+  <meta property="og:description" content="Small games with big heart. Made for pure play: FlipP4TH, Cool Dive, Oh Crap! Run!, Burger Burnout, Pizza Burnout and Star Push.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://helioshred.com/">
   <meta property="og:image" content="https://helioshred.com/apple-touch-icon.png">
@@ -58,6 +58,10 @@
       --pizza-color: #23874a;
       --pizza-glow: rgba(35, 135, 74, 0.26);
       --pizza-bg: linear-gradient(135deg, #e6f4e6 0%, #fde8d4 100%);
+
+      --starpush-color: #c0246b;
+      --starpush-glow: rgba(192, 36, 107, 0.26);
+      --starpush-bg: linear-gradient(135deg, #ede4fb 0%, #fbdcea 100%);
 
       --shadow-sm: 0 2px 8px rgba(20, 28, 44, 0.04);
       --shadow-md: 0 12px 32px -4px rgba(20, 28, 44, 0.07), 0 2px 6px rgba(20, 28, 44, 0.03);
@@ -641,6 +645,13 @@
       --card-border-active: rgba(35, 135, 74, 0.4);
     }
 
+    .card-starpush {
+      --card-accent: var(--starpush-color);
+      --card-glow: var(--starpush-glow);
+      --card-bg: var(--starpush-bg);
+      --card-border-active: rgba(192, 36, 107, 0.4);
+    }
+
     /* ==========================================================================
        STUDIO PHILOSOPHY SECTION (COMPACT)
        ========================================================================== */
@@ -1141,6 +1152,39 @@
           </div>
         </a>
 
+        <!-- Star Push -->
+        <a class="game-card card-starpush" href="/starpush/">
+          <div class="card-stage">
+            <div class="card-stage-bloom"></div>
+            <span class="art-badge-top">Space Puzzle</span>
+            <span class="art-badge-status"><span class="status-dot"></span> Coming Soon</span>
+            <div class="icon-wrapper">
+              <img class="icon-img" src="img/starpush-icon.png" alt="Star Push icon">
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <div class="card-category">PUZZLE · BLOCKS</div>
+              <h3 class="card-title">Star Push</h3>
+            </div>
+            <p class="card-desc">
+              Shove blocks in from any edge of the board, break full rows and columns, and break the stars before your moves run out.
+            </p>
+            <div class="feature-pills">
+              <span class="feature-pill">✦ Push From Any Edge</span>
+              <span class="feature-pill">✦ Tonight's Sky</span>
+              <span class="feature-pill">✦ 30 Constellations</span>
+            </div>
+            <div class="card-foot">
+              <span class="platform-badges">
+                <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                iOS only
+              </span>
+              <span class="card-cta-btn">More &rarr;</span>
+            </div>
+          </div>
+        </a>
+
       </div>
       <button class="carousel-btn carousel-next" type="button" aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="carousel-dots" id="gamesDots"></div>
@@ -1213,6 +1257,7 @@
           <a href="/ohcrap/">Oh Crap! Run!</a>
           <a href="/burgerburnout/">Burger Burnout</a>
           <a href="/pizzaburnout/">Pizza Burnout</a>
+          <a href="/starpush/">Star Push</a>
         </div>
 
         <div class="footer-col">
@@ -1222,6 +1267,7 @@
           <a href="/ohcrap/support">Oh Crap! Run! Support</a>
           <a href="/burgerburnout/support">Burger Burnout Support</a>
           <a href="/pizzaburnout/support">Pizza Burnout Support</a>
+          <a href="/starpush/support">Star Push Support</a>
           <a href="mailto:support@helioshred.com">General Inquiries</a>
         </div>
       </div>

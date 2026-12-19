@@ -47,6 +47,9 @@
     .view { display: none; width: 100%; max-width: 360px; flex-direction: column; align-items: center; gap: 22px; }
     .view.active { display: flex; }
 
+    .home { align-self: flex-start; padding: 6px 14px; border-radius: 999px; font: 800 13.5px 'Nunito', sans-serif; text-decoration: none; color: #241f18; background: #fff; box-shadow: 0 4px 12px rgba(36,31,24,.06); transition: transform .2s; }
+    .home:hover { color: #c96b4f; transform: translateX(-3px); }
+
     .card {
       width: 100%;
       background: #fff;
@@ -169,6 +172,7 @@
     @media (max-width: 480px) {
       body { padding: 40px 0 60px; }
       .card { border-radius: 0; box-shadow: none; }
+      .home { margin-left: 16px; }
     }
   </style>
 </head>
@@ -176,6 +180,7 @@
 
   <!-- ENTRY VIEW -->
   <div class="view active" id="view-entry">
+    <a class="home" href="/">&larr; HelioShred Games</a>
     <div class="card">
       <img class="logo-img" src="FlipPath-icon.png" alt="FlipP4TH">
       <div class="level-label-wrap daily">

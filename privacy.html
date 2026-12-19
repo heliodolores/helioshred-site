@@ -88,14 +88,15 @@
       list-style: none;
       padding: 0;
       display: grid;
-      gap: .6rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); /* tiles that wrap into columns as games are added */
+      gap: .5rem;
     }
     .games li { margin: 0; }
     .games a {
       display: flex;
       align-items: center;
-      gap: .9rem;
-      padding: .75rem 1rem;
+      gap: .65rem;
+      padding: .55rem .75rem;
       border: 1px solid var(--line);
       border-radius: 14px;
       text-decoration: none;
@@ -104,8 +105,8 @@
       transition: border-color .15s ease, transform .15s ease;
     }
     .games a:hover { border-color: var(--brand-orange); transform: translateY(-1px); }
-    .games img { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
-    .games span { display: block; font-size: .85rem; font-weight: 600; color: var(--ink-muted); }
+    .games img { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; }
+    .games div { font-size: .95rem; line-height: 1.2; }
     .footer-note {
       margin-top: 3rem;
       padding-top: 1.5rem;
@@ -126,18 +127,19 @@
     <a class="back-link" href="/"><img src="img/helioshred-logo.png" alt="HelioShred Games">&larr; Back to HelioShred Games</a>
 
     <h1>Privacy Policy</h1>
-    <p class="effective-date">Effective date: October 28, 2026</p>
+    <p class="effective-date">Effective date: December 19, 2026</p>
 
     <p>HelioShred Games ("we", "us", "our") makes small mobile games for iOS and Android. This policy covers our website, <strong>helioshred.com</strong>, and how we handle email you send us. Each of our games also has its own privacy policy, listed below, which describes exactly what that game uses.</p>
 
     <h2>1. Our Games</h2>
-    <p>Please read the policy for the game you play:</p>
+    <p>Please read the policy for the game you play (each tile opens it):</p>
     <ul class="games">
-      <li><a href="/flipp4th/privacy"><img src="img/flipp4th-icon.png" alt=""><div>FlipP4TH<span>helioshred.com/flipp4th/privacy</span></div></a></li>
-      <li><a href="/cooldive/privacy"><img src="img/cooldive-icon.jpg" alt=""><div>Cool Dive<span>helioshred.com/cooldive/privacy</span></div></a></li>
-      <li><a href="/ohcrap/privacy"><img src="img/ohcrap-icon.png" alt=""><div>Oh Crap! Run!<span>helioshred.com/ohcrap/privacy</span></div></a></li>
-      <li><a href="/burgerburnout/privacy"><img src="img/burgerburnout-icon.png" alt=""><div>Burger Burnout<span>helioshred.com/burgerburnout/privacy</span></div></a></li>
-      <li><a href="/pizzaburnout/privacy"><img src="img/pizzaburnout-icon.png" alt=""><div>Pizza Burnout<span>helioshred.com/pizzaburnout/privacy</span></div></a></li>
+      <li><a href="/flipp4th/privacy"><img src="img/flipp4th-icon.png" alt=""><div>FlipP4TH</div></a></li>
+      <li><a href="/cooldive/privacy"><img src="img/cooldive-icon.jpg" alt=""><div>Cool Dive</div></a></li>
+      <li><a href="/ohcrap/privacy"><img src="img/ohcrap-icon.png" alt=""><div>Oh Crap! Run!</div></a></li>
+      <li><a href="/burgerburnout/privacy"><img src="img/burgerburnout-icon.png" alt=""><div>Burger Burnout</div></a></li>
+      <li><a href="/pizzaburnout/privacy"><img src="img/pizzaburnout-icon.png" alt=""><div>Pizza Burnout</div></a></li>
+      <li><a href="/starpush/privacy"><img src="img/starpush-icon.png" alt=""><div>Star Push</div></a></li>
     </ul>
     <p>In short, our games have no accounts or sign-up. Progress and settings are stored on your device. Ads are served by Google AdMob and its partners, which may collect device and ad-interaction data under their own policies, with consent requested where the law requires it. Purchases are handled entirely by Apple or Google, and we never see payment details. Where a game uses anonymous analytics, its policy says so and explains how to turn them off.</p>
 
@@ -169,7 +171,7 @@
     <p>Questions about this policy or your data:<br>
     <a href="mailto:support@helioshred.com">support@helioshred.com</a></p>
 
-    <p class="footer-note">&copy; 2026 HelioShred Games &middot; <a href="/">Home</a> &middot; <a href="mailto:support@helioshred.com">Contact</a> &middot; Last updated October 28, 2026</p>
+    <p class="footer-note">&copy; 2026 HelioShred Games &middot; <a href="/">Home</a> &middot; <a href="mailto:support@helioshred.com">Contact</a> &middot; Last updated December 19, 2026</p>
   </div>
 </body>
 </html>

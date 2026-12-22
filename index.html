@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HelioShred Games · Handcrafted Mobile Games</title>
-  <meta name="description" content="HelioShred Games crafts small, vibrant mobile games made for pure play: FlipP4TH (mindful daily puzzle), Cool Dive (frosty penguin slalom), Oh Crap! Run! (chaotic endless runner), the kitchen rush games Burger Burnout and Pizza Burnout, and Star Push (space block puzzle).">
+  <meta name="description" content="HelioShred Games crafts small, vibrant mobile games made for pure play: FlipP4TH (mindful daily puzzle), Cool Dive (frosty penguin slalom), Oh Crap! Run! (chaotic endless runner), the two-restaurant kitchen rush Chef Burnout, and Star Push (space block puzzle).">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Open Graph -->
   <meta property="og:title" content="HelioShred Games · Handcrafted Mobile Games">
-  <meta property="og:description" content="Small games with big heart. Made for pure play: FlipP4TH, Cool Dive, Oh Crap! Run!, Burger Burnout, Pizza Burnout and Star Push.">
+  <meta property="og:description" content="Small games with big heart. Made for pure play: FlipP4TH, Cool Dive, Oh Crap! Run!, Chef Burnout and Star Push.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://helioshred.com/">
   <meta property="og:image" content="https://helioshred.com/apple-touch-icon.png">
@@ -54,10 +54,6 @@
       --burger-color: #c8372f;
       --burger-glow: rgba(200, 55, 47, 0.26);
       --burger-bg: linear-gradient(135deg, #dff3ef 0%, #b9e2da 100%);
-
-      --pizza-color: #23874a;
-      --pizza-glow: rgba(35, 135, 74, 0.26);
-      --pizza-bg: linear-gradient(135deg, #e6f4e6 0%, #fde8d4 100%);
 
       --starpush-color: #c0246b;
       --starpush-glow: rgba(192, 36, 107, 0.26);
@@ -638,13 +634,6 @@
       --card-border-active: rgba(200, 55, 47, 0.4);
     }
 
-    .card-pizza {
-      --card-accent: var(--pizza-color);
-      --card-glow: var(--pizza-glow);
-      --card-bg: var(--pizza-bg);
-      --card-border-active: rgba(35, 135, 74, 0.4);
-    }
-
     .card-starpush {
       --card-accent: var(--starpush-color);
       --card-glow: var(--starpush-glow);
@@ -1086,66 +1075,33 @@
           </div>
         </a>
 
-        <!-- Burger Burnout -->
-        <a class="game-card card-burger" href="/burgerburnout/">
+        <!-- Chef Burnout (Burger Burnout and Pizza Burnout, merged 2026-12-21) -->
+        <a class="game-card card-burger" href="/chefburnout/">
           <div class="card-stage">
             <div class="card-stage-bloom"></div>
             <span class="art-badge-top">Kitchen Rush</span>
             <span class="art-badge-status"><span class="status-dot"></span> Coming Soon</span>
             <div class="icon-wrapper">
-              <img class="icon-img" src="img/burgerburnout-icon.png" alt="Burger Burnout icon">
+              <img class="icon-img" src="img/chefburnout-icon.jpg" alt="Chef Burnout icon">
             </div>
           </div>
           <div class="card-body">
             <div class="card-header-row">
               <div class="card-category">ARCADE · COOKING</div>
-              <h3 class="card-title">Burger Burnout</h3>
+              <h3 class="card-title">Chef Burnout</h3>
             </div>
             <p class="card-desc">
-              Tickets pile up and the grill is sizzling. Flip, stack and serve every burger exactly as ordered before the reviews get you fired!
+              One chef, two restaurants. Flip and stack burgers, stretch and bake pizzas, and serve every order exactly as ticketed before the reviews get you fired!
             </p>
             <div class="feature-pills">
-              <span class="feature-pill">✦ Stack to Order</span>
+              <span class="feature-pill">✦ Burgers &amp; Pizza</span>
               <span class="feature-pill">✦ Lunch Rushes</span>
               <span class="feature-pill">✦ New Kitchens</span>
             </div>
             <div class="card-foot">
               <span class="platform-badges">
                 <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-                iOS only
-              </span>
-              <span class="card-cta-btn">More &rarr;</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Pizza Burnout -->
-        <a class="game-card card-pizza" href="/pizzaburnout/">
-          <div class="card-stage">
-            <div class="card-stage-bloom"></div>
-            <span class="art-badge-top">Pizzeria Rush</span>
-            <span class="art-badge-status"><span class="status-dot"></span> Coming Soon</span>
-            <div class="icon-wrapper">
-              <img class="icon-img" src="img/pizzaburnout-icon.png" alt="Pizza Burnout icon">
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-header-row">
-              <div class="card-category">ARCADE · COOKING</div>
-              <h3 class="card-title">Pizza Burnout</h3>
-            </div>
-            <p class="card-desc">
-              Stretch, top, bake and slice pizzas against the clock. Tourists want pineapple, and Nonna is watching with her rolling pin!
-            </p>
-            <div class="feature-pills">
-              <span class="feature-pill">✦ Wood-Fired Oven</span>
-              <span class="feature-pill">✦ No Pineapple!</span>
-              <span class="feature-pill">✦ New Kitchens</span>
-            </div>
-            <div class="card-foot">
-              <span class="platform-badges">
-                <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-                iOS only
+                iPhone &amp; iPad
               </span>
               <span class="card-cta-btn">More &rarr;</span>
             </div>
@@ -1255,8 +1211,7 @@
           <a href="/flipp4th/">FlipP4TH</a>
           <a href="/cooldive/">Cool Dive</a>
           <a href="/ohcrap/">Oh Crap! Run!</a>
-          <a href="/burgerburnout/">Burger Burnout</a>
-          <a href="/pizzaburnout/">Pizza Burnout</a>
+          <a href="/chefburnout/">Chef Burnout</a>
           <a href="/starpush/">Star Push</a>
         </div>
 
@@ -1265,8 +1220,7 @@
           <a href="/flipp4th/support">FlipP4TH Support</a>
           <a href="/cooldive/support">Cool Dive Support</a>
           <a href="/ohcrap/support">Oh Crap! Run! Support</a>
-          <a href="/burgerburnout/support">Burger Burnout Support</a>
-          <a href="/pizzaburnout/support">Pizza Burnout Support</a>
+          <a href="/chefburnout/support">Chef Burnout Support</a>
           <a href="/starpush/support">Star Push Support</a>
           <a href="mailto:support@helioshred.com">General Inquiries</a>
         </div>

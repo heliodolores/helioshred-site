@@ -555,7 +555,7 @@
     }
 
     /* ==========================================================================
-       RESTAURANTS (the chef with each restaurant's food, and a strip of its kitchens)
+       RESTAURANTS (the chef with each restaurant's food)
        ========================================================================== */
     .rest-section {
       width: 100%;
@@ -611,19 +611,142 @@
     .rest-how strong {
       color: var(--cream);
     }
-    .kitchens {
+    /* the kitchens: big pictures in two columns, under their restaurant; a tap opens the viewer */
+    .kitchen-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 6px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
-    .kitchens img {
+    .kitchen {
+      position: relative;
+      display: block;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0a1816;
+      box-shadow: 0 0 0 2px rgba(255, 201, 60, 0.3), 0 12px 28px rgba(0, 0, 0, 0.4);
+      cursor: zoom-in;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .kitchen:hover,
+    .kitchen:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 3px var(--mustard), 0 16px 32px rgba(0, 0, 0, 0.5);
+      outline: none;
+    }
+    .kitchen img {
       display: block;
       width: 100%;
+      height: auto;
       aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 2px solid var(--ink);
+    }
+    .kitchen-name {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px 12px;
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      font-size: 19px;
+      line-height: 1.2;
+      color: var(--cream);
+    }
+    .kitchen-name small {
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--mustard);
+    }
+    .viewer {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: #060e0d;
+      color: var(--cream);
+    }
+    .viewer[open] {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .viewer-stage {
+      display: flex;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .viewer-stage img {
+      display: block;
+      margin: auto;
+      max-width: 100%;
+      max-height: 100%;
+      cursor: zoom-in;
+    }
+    .viewer.zoomed .viewer-stage img {
+      max-width: none;
+      max-height: none;
+      width: max(150vw, 150vh);
+      height: auto;
+      flex: none;
+      cursor: zoom-out;
+    }
+    .viewer-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .viewer-name {
+      min-width: 170px;
+      text-align: center;
+      font-family: 'Lilita One', 'Nunito', sans-serif;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .viewer-name small {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cream-muted);
+    }
+    .viewer button {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex: none;
+      border: 2px solid rgba(255, 201, 60, 0.5);
+      border-radius: 50%;
+      background: #17403c;
+      color: var(--cream);
+      cursor: pointer;
+    }
+    .viewer button:hover,
+    .viewer button:focus-visible {
+      background: var(--cherry-deep);
+      outline: none;
+    }
+    .viewer button svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .viewer .viewer-close {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top));
+      right: 14px;
+      z-index: 1;
     }
     .rest-foot {
       margin-top: 20px;
@@ -659,8 +782,12 @@
       .trailer {
         border-radius: 16px;
       }
-      .rest-grid {
+      .rest-grid,
+      .kitchen-grid {
         grid-template-columns: 1fr;
+      }
+      .kitchen-grid {
+        gap: 16px;
       }
       .rest-section {
         padding: 0 16px 44px;
@@ -732,11 +859,6 @@
             <h3 class="rest-name">Burgers</h3>
             <p class="rest-line">Flip it. Stack it. Serve it fast.</p>
             <p class="rest-how">Tap <strong>PATTIES</strong> to put one on the grill, tap to flip it, then tap again to stack it. Add the toppings in the ticket&rsquo;s order, from the bottom up, and tap <strong>TOP BUN</strong> to send it out. Timmy wants just ketchup, Chad wants a triple patty, and Vegan Vince has questions.</p>
-            <div class="kitchens">
-              <img src="img/kitchen-burger-diner.jpg" alt="The 50s Diner kitchen" loading="lazy">
-              <img src="img/kitchen-burger-miami.jpg" alt="The Miami Burgers kitchen" loading="lazy">
-              <img src="img/kitchen-burger-lisboa.jpg" alt="The Lisboa Tasca kitchen" loading="lazy">
-            </div>
           </div>
         </article>
 
@@ -746,16 +868,44 @@
             <h3 class="rest-name">Pizza</h3>
             <p class="rest-line">Knead it. Sauce it. Bake it. Slice it!</p>
             <p class="rest-how">Tap the <strong>DOUGH</strong> three times to stretch it, add sauce, cheese and toppings, and slide it into the <strong>OVEN</strong>. Turn it halfway, box it and slice it to serve. Tourists want pineapple, and Nonna is watching with her rolling pin.</p>
-            <div class="kitchens">
-              <img src="img/kitchen-pizza-trattoria.jpg" alt="The Trattoria kitchen" loading="lazy">
-              <img src="img/kitchen-pizza-amalfi.jpg" alt="The Amalfi Coast kitchen" loading="lazy">
-              <img src="img/kitchen-pizza-venice.jpg" alt="The Venezia kitchen" loading="lazy">
-            </div>
           </div>
         </article>
       </div>
 
       <p class="rest-foot">Switch restaurants any time from the menu. Want it calm? <strong>Practice</strong> has no timers and nothing burns.</p>
+    </section>
+
+    <section id="kitchens" class="rest-section">
+      <div class="section-heading">
+        <p class="section-kicker">Tap one to see it big</p>
+        <h2 class="section-title">Tour the Kitchens</h2>
+      </div>
+      <ul class="kitchen-grid">
+        <li><a class="kitchen" href="img/kitchens/diner-big.jpg" data-name="Burnout Diner" data-restaurant="Burgers">
+          <img src="img/kitchens/diner.jpg" alt="Cooking in the Burnout Diner kitchen" width="960" height="540" loading="lazy">
+          <span class="kitchen-name">Burnout Diner <small>Burgers</small></span>
+        </a></li>
+        <li><a class="kitchen" href="img/kitchens/trattoria-big.jpg" data-name="Trattoria Burnout" data-restaurant="Pizza">
+          <img src="img/kitchens/trattoria.jpg" alt="Cooking in the Trattoria Burnout kitchen" width="960" height="540" loading="lazy">
+          <span class="kitchen-name">Trattoria Burnout <small>Pizza</small></span>
+        </a></li>
+        <li><a class="kitchen" href="img/kitchens/miami-big.jpg" data-name="Miami Burgers" data-restaurant="Burgers">
+          <img src="img/kitchens/miami.jpg" alt="Cooking in the Miami Burgers kitchen" width="960" height="540" loading="lazy">
+          <span class="kitchen-name">Miami Burgers <small>Burgers</small></span>
+        </a></li>
+        <li><a class="kitchen" href="img/kitchens/amalfi-big.jpg" data-name="Amalfi Coast" data-restaurant="Pizza">
+          <img src="img/kitchens/amalfi.jpg" alt="Cooking in the Amalfi Coast kitchen" width="960" height="540" loading="lazy">
+          <span class="kitchen-name">Amalfi Coast <small>Pizza</small></span>
+        </a></li>
+        <li><a class="kitchen" href="img/kitchens/lisboa-big.jpg" data-name="Lisboa Tasca" data-restaurant="Burgers">
+          <img src="img/kitchens/lisboa.jpg" alt="Cooking in the Lisboa Tasca kitchen" width="960" height="540" loading="lazy">
+          <span class="kitchen-name">Lisboa Tasca <small>Burgers</small></span>
+        </a></li>
+        <li><a class="kitchen" href="img/kitchens/venezia-big.jpg" data-name="Venezia" data-restaurant="Pizza">
+          <img src="img/kitchens/venezia.jpg" alt="Cooking in the Venezia kitchen" width="960" height="540" loading="lazy">
+          <span class="kitchen-name">Venezia <small>Pizza</small></span>
+        </a></li>
+      </ul>
     </section>
 
     <section id="features" class="features-section">
@@ -827,6 +977,68 @@
       A <a href="/">HelioShred Games</a> title &middot; &copy; 2026 All rights reserved.
     </div>
   </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Kitchen picture">
+    <div class="viewer-stage"><img alt=""></div>
+    <div class="viewer-bar">
+      <button type="button" class="viewer-prev" aria-label="Previous kitchen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="viewer-name" aria-live="polite"></p>
+      <button type="button" class="viewer-next" aria-label="Next kitchen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button type="button" class="viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <script>
+    // The kitchens' viewer: tap a picture to open it, tap it again to zoom, arrows or a swipe for the next one. Without it the links just open the big picture.
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('.kitchen')), viewer = document.getElementById('viewer');
+      if (!viewer.showModal) return;
+      var stage = viewer.querySelector('.viewer-stage'), img = stage.querySelector('img'), label = viewer.querySelector('.viewer-name'), at = 0, x0 = null, swiped = false;
+      function zoom(on) {
+        viewer.classList.toggle('zoomed', on);
+        if (on) { stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2; stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2; }
+      }
+      function show(i) {
+        at = (i + links.length) % links.length;
+        var a = links[at], small = document.createElement('small');
+        zoom(false);
+        img.removeAttribute('src');
+        img.src = a.href;
+        img.alt = a.querySelector('img').alt;
+        small.textContent = a.dataset.restaurant + ' \u00b7 ' + (at + 1) + ' of ' + links.length + ' \u00b7 tap to zoom';
+        label.textContent = a.dataset.name;
+        label.appendChild(small);
+      }
+      links.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          show(i);
+          viewer.showModal();
+          document.documentElement.style.overflow = 'hidden';
+        });
+      });
+      viewer.addEventListener('close', function () { document.documentElement.style.overflow = ''; links[at].focus({ preventScroll: true }); });
+      viewer.querySelector('.viewer-prev').onclick = function () { show(at - 1); };
+      viewer.querySelector('.viewer-next').onclick = function () { show(at + 1); };
+      viewer.querySelector('.viewer-close').onclick = function () { viewer.close(); };
+      viewer.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+      });
+      stage.addEventListener('click', function (e) {
+        if (swiped) { swiped = false; return; }
+        if (e.target === img) zoom(!viewer.classList.contains('zoomed')); else viewer.close();
+      });
+      stage.addEventListener('touchstart', function (e) { swiped = false; x0 = e.touches.length === 1 && !viewer.classList.contains('zoomed') ? e.touches[0].clientX : null; }, { passive: true });
+      stage.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var d = e.changedTouches[0].clientX - x0;
+        x0 = null;
+        if (Math.abs(d) > 50) { swiped = true; show(at + (d < 0 ? 1 : -1)); }
+      }, { passive: true });
+    })();
+  </script>
 
 </body>
 </html>

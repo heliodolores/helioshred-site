@@ -635,7 +635,30 @@
     .rest-foot strong {
       color: var(--cream);
     }
+    /* the trailer */
+    .trailer-section {
+      width: 100%;
+      max-width: 940px;
+      padding: 0 20px 56px;
+    }
+    .trailer {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #240a22;
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.45), 0 16px 36px rgba(0, 0, 0, 0.5);
+      object-fit: cover;
+    }
     @media (max-width: 700px) {
+      .trailer-section {
+        padding: 0 16px 44px;
+      }
+      .trailer {
+        border-radius: 16px;
+      }
       .rest-grid {
         grid-template-columns: 1fr;
       }
@@ -688,6 +711,14 @@
       </div>
     </section>
 
+    <section id="trailer" class="trailer-section">
+      <div class="section-heading">
+        <p class="section-kicker">Sneak peek</p>
+        <h2 class="section-title">See It in Action</h2>
+      </div>
+      <video class="trailer" src="img/trailer.mp4" poster="img/trailer.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Chef Burnout trailer: 30 seconds of flipping burgers, baking pizzas and hiding a pineapple from Nonna"></video>
+    </section>
+
     <section id="restaurants" class="rest-section">
       <div class="section-heading">
         <p class="section-kicker">Pick a restaurant</p>
@@ -700,7 +731,7 @@
           <div class="rest-body">
             <h3 class="rest-name">Burgers</h3>
             <p class="rest-line">Flip it. Stack it. Serve it fast.</p>
-            <p class="rest-how">Tap <strong>PATTIES</strong> to put one on the grill, tap to flip it, then tap again to stack it. Add the toppings the ticket shows and tap <strong>TOP BUN</strong> to send it out. Timmy wants just ketchup, Chad wants a triple patty, and Vegan Vince has questions.</p>
+            <p class="rest-how">Tap <strong>PATTIES</strong> to put one on the grill, tap to flip it, then tap again to stack it. Add the toppings in the ticket&rsquo;s order, from the bottom up, and tap <strong>TOP BUN</strong> to send it out. Timmy wants just ketchup, Chad wants a triple patty, and Vegan Vince has questions.</p>
             <div class="kitchens">
               <img src="img/kitchen-burger-diner.jpg" alt="The 50s Diner kitchen" loading="lazy">
               <img src="img/kitchen-burger-miami.jpg" alt="The Miami Burgers kitchen" loading="lazy">
@@ -747,7 +778,7 @@
             <span class="ticket-emoji">⭐</span>
             <h3 class="ticket-name">Five Stars to Keep</h3>
           </div>
-          <p class="ticket-desc">Slow orders and burnt food cost stars. Lose all five and you&rsquo;re fired. Fast, perfect orders win them back.</p>
+          <p class="ticket-desc">Slow orders, burnt food and mixed-up burgers cost stars. Lose all five and you&rsquo;re fired. Orders done right win them back.</p>
         </article>
 
         <article class="ticket">
@@ -763,7 +794,7 @@
             <span class="ticket-emoji">🏙️</span>
             <h3 class="ticket-name">18 Kitchens Each</h3>
           </div>
-          <p class="ticket-desc">Cook in New York, Miami and Lisboa, or Napoli, Roma and Venezia. Win kitchens by playing, or pick a theme for both restaurants.</p>
+          <p class="ticket-desc">Cook in New York, Miami and Lisboa, or in Napoli, Venezia and on the Amalfi Coast. Win kitchens by playing, or pick a theme for both restaurants.</p>
         </article>
 
         <article class="ticket">

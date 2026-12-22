@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HelioShred Games · Handcrafted Mobile Games</title>
-  <meta name="description" content="HelioShred Games crafts small, vibrant mobile games made for pure play: FlipP4TH (mindful daily puzzle), Cool Dive (frosty penguin slalom), Oh Crap! Run! (chaotic endless runner), the two-restaurant kitchen rush Chef Burnout, and Star Push (space block puzzle).">
+  <meta name="description" content="HelioShred Games crafts small, vibrant mobile games made for pure play: FlipP4TH (mindful daily puzzle), Cool Dive (frosty penguin slalom), Oh Crap! Run! (chaotic endless runner), the two-restaurant kitchen rush Chef Burnout, Star Push (space block puzzle), and Dreamroll (dreamy tilt-ball roller).">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Open Graph -->
   <meta property="og:title" content="HelioShred Games · Handcrafted Mobile Games">
-  <meta property="og:description" content="Small games with big heart. Made for pure play: FlipP4TH, Cool Dive, Oh Crap! Run!, Chef Burnout and Star Push.">
+  <meta property="og:description" content="Small games with big heart. Made for pure play: FlipP4TH, Cool Dive, Oh Crap! Run!, Chef Burnout, Star Push and Dreamroll.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://helioshred.com/">
   <meta property="og:image" content="https://helioshred.com/apple-touch-icon.png">
@@ -58,6 +58,10 @@
       --starpush-color: #c0246b;
       --starpush-glow: rgba(192, 36, 107, 0.26);
       --starpush-bg: linear-gradient(135deg, #ede4fb 0%, #fbdcea 100%);
+
+      --dreamroll-color: #6d43c8;
+      --dreamroll-glow: rgba(109, 67, 200, 0.26);
+      --dreamroll-bg: linear-gradient(135deg, #e6dcfb 0%, #fde0ea 100%);
 
       --shadow-sm: 0 2px 8px rgba(20, 28, 44, 0.04);
       --shadow-md: 0 12px 32px -4px rgba(20, 28, 44, 0.07), 0 2px 6px rgba(20, 28, 44, 0.03);
@@ -641,6 +645,13 @@
       --card-border-active: rgba(192, 36, 107, 0.4);
     }
 
+    .card-dreamroll {
+      --card-accent: var(--dreamroll-color);
+      --card-glow: var(--dreamroll-glow);
+      --card-bg: var(--dreamroll-bg);
+      --card-border-active: rgba(109, 67, 200, 0.4);
+    }
+
     /* ==========================================================================
        STUDIO PHILOSOPHY SECTION (COMPACT)
        ========================================================================== */
@@ -1141,6 +1152,39 @@
           </div>
         </a>
 
+        <!-- Dreamroll -->
+        <a class="game-card card-dreamroll" href="/dreamroll/">
+          <div class="card-stage">
+            <div class="card-stage-bloom"></div>
+            <span class="art-badge-top">Dreamy Roller</span>
+            <span class="art-badge-status"><span class="status-dot"></span> Coming Soon</span>
+            <div class="icon-wrapper">
+              <img class="icon-img" src="img/dreamroll-icon.png" alt="Dreamroll icon">
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-header-row">
+              <div class="card-category">ARCADE · BALL</div>
+              <h3 class="card-title">Dreamroll</h3>
+            </div>
+            <p class="card-desc">
+              Tilt your phone to roll a ball along a path above the clouds. Bounce over gaps, ride rails and loops, and cross realm after realm.
+            </p>
+            <div class="feature-pills">
+              <span class="feature-pill">✦ Tilt or Touch</span>
+              <span class="feature-pill">✦ Endless Realms</span>
+              <span class="feature-pill">✦ 26 Balls</span>
+            </div>
+            <div class="card-foot">
+              <span class="platform-badges">
+                <svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                iPhone only
+              </span>
+              <span class="card-cta-btn">More &rarr;</span>
+            </div>
+          </div>
+        </a>
+
       </div>
       <button class="carousel-btn carousel-next" type="button" aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="carousel-dots" id="gamesDots"></div>
@@ -1213,6 +1257,7 @@
           <a href="/ohcrap/">Oh Crap! Run!</a>
           <a href="/chefburnout/">Chef Burnout</a>
           <a href="/starpush/">Star Push</a>
+          <a href="/dreamroll/">Dreamroll</a>
         </div>
 
         <div class="footer-col">
@@ -1222,6 +1267,7 @@
           <a href="/ohcrap/support">Oh Crap! Run! Support</a>
           <a href="/chefburnout/support">Chef Burnout Support</a>
           <a href="/starpush/support">Star Push Support</a>
+          <a href="/dreamroll/support">Dreamroll Support</a>
           <a href="mailto:support@helioshred.com">General Inquiries</a>
         </div>
       </div>

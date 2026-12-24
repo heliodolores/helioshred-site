@@ -126,6 +126,14 @@
     .card h3 { font: 800 19px 'Figtree', sans-serif; color: #fff; }
     .card p { margin-top: 6px; font: 600 15px/1.55 'Figtree', sans-serif; color: var(--muted); }
 
+    /* Screenshots: a row to swipe on phones, all six side by side when there's room */
+    .shots-sec { padding-bottom: 64px; }
+    .shots { list-style: none; display: flex; gap: 16px; margin: 32px auto 0; max-width: 1080px; padding: 4px 24px 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 24px; -webkit-overflow-scrolling: touch; }
+    .shots li { flex: 1 0 158px; scroll-snap-align: start; }
+    .shots img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+    .shots p { margin-top: 10px; text-align: center; font: 700 14px/1.35 'Figtree', sans-serif; color: var(--muted); text-wrap: balance; }
+    .shots:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 12px; }
+
     /* Call to action */
     .cta {
       background: linear-gradient(120deg, #3a1260, #5a1458 60%, #6b2040);
@@ -164,6 +172,8 @@
       .phone { border-radius: 26px; padding: 6px; }
       .phone img { border-radius: 20px; }
       .phone:nth-child(2) { margin-top: 32px; }
+      .shots { padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px; }
+      .shots li { flex-basis: 56%; }
       .cta { border-radius: 22px; padding: 32px 20px; }
     }
   </style>
@@ -187,8 +197,8 @@
         <div class="stores" data-stores></div>
       </div>
       <div class="hero-art">
-        <div class="phone"><img src="img/menu.jpg" alt="The Star Push menu: Play, Tonight's Sky and Star map over a neon space sky" width="600" height="1301"></div>
-        <div class="phone"><img src="img/play.jpg" alt="A Star Push board: glossy blocks, a gold star block and three comets on an 8 by 8 grid" width="600" height="1301"></div>
+        <div class="phone"><img src="img/menu.jpg" alt="The Star Push menu: the logo over a neon sun, a board of glossy blocks, and Play, Tonight's Sky and Star map" width="600" height="1304"></div>
+        <div class="phone"><img src="img/play.jpg" alt="A Star Push board: glossy blocks, five gold stars, a comet and a spinning galaxy on an 8 by 8 grid" width="600" height="1304"></div>
       </div>
     </div>
   </header>
@@ -230,6 +240,18 @@
           <p>Play under a neon sun for free, or pick another sky in the Shop: Saturn, Comet, Galaxy, Aurora and more. Try one for a run first.</p>
         </div>
       </div>
+    </section>
+
+    <section class="shots-sec" aria-labelledby="shots-title">
+      <h2 id="shots-title" class="display section-title wrap">See it in action</h2>
+      <ul class="shots" tabindex="0" aria-label="Screenshots">
+        <li><img src="img/shot-shove.jpg" alt="An orange square pushed in from the top edge, moving a gold star down its column" width="540" height="1173" loading="lazy"><p>Push from the edge</p></li>
+        <li><img src="img/shot-comet.jpg" alt="A row and a column break at once: Cross, plus 8,810 points and a new comet" width="540" height="1173" loading="lazy"><p>Break two lines for a comet</p></li>
+        <li><img src="img/shot-sky.jpg" alt="Tonight's Sky: the stars of Triangulum joined by dotted lines on the board" width="540" height="1173" loading="lazy"><p>Tonight's Sky, new every day</p></li>
+        <li><img src="img/shot-starmap.jpg" alt="The Star map with Triangulum, Aries, Sagitta and more constellations lit" width="540" height="1173" loading="lazy"><p>Light up the Star map</p></li>
+        <li><img src="img/shot-galaxy.jpg" alt="The Galaxy look: a blue spiral galaxy behind the board" width="540" height="1173" loading="lazy"><p>The Galaxy look</p></li>
+        <li><img src="img/shot-saturn.jpg" alt="The Saturn look: the golden ringed planet behind the board" width="540" height="1173" loading="lazy"><p>The Saturn look</p></li>
+      </ul>
     </section>
 
     <section class="wrap">
